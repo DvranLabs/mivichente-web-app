@@ -77,7 +77,7 @@ export default function PrivacyPolicyPage() {
             pedido y que el restaurante lo prepare y lo entregue. En los
             restaurantes que ofrezcan avisos de estado por WhatsApp,
             también usaremos tu teléfono para avisarte cuando acepten,
-            rechacen o despachen tu pedido.
+            rechacen, despachen o tengan listo para recoger tu pedido.
           </li>
           <li>
             <strong>Quién recibe el pedido:</strong> el negocio al que le
