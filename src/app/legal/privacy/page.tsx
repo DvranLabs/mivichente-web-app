@@ -10,7 +10,7 @@ export default function PrivacyPolicyPage() {
       <div className="prose prose-lg max-w-4xl mx-auto">
         <h1>Política de Privacidad</h1>
         <p>
-          <strong>Última actualización:</strong> 26 de noviembre de 2026
+          <strong>Última actualización:</strong> 30 de diciembre de 2026
         </p>
 
         <p>
@@ -80,6 +80,13 @@ export default function PrivacyPolicyPage() {
             rechacen, despachen o tengan listo para recoger tu pedido.
           </li>
           <li>
+            <strong>Protección contra pedidos falsos:</strong> con cada
+            pedido con seguimiento guardamos la dirección IP desde la que
+            lo mandaste. La usamos, junto con tu teléfono, para limitar
+            cuántos pedidos recibe un restaurante de una misma persona o
+            conexión en una hora. No se la enviamos al restaurante.
+          </li>
+          <li>
             <strong>Quién recibe el pedido:</strong> el negocio al que le
             pides, por medio de WhatsApp. En los pedidos con seguimiento,
             Vichente se lo envía desde su propio número mediante la
@@ -104,8 +111,8 @@ export default function PrivacyPolicyPage() {
           <strong>Cuánto tiempo guardamos los datos del cliente:</strong> en
           los pedidos con seguimiento borramos tu nombre, teléfono,
           ubicación, indicaciones de cómo llegar, referencias, con cuánto
-          pagas y las notas de cada producto a los 90 días del último cambio
-          de estado. El plazo aplica tanto si el pedido se entrega o se
+          pagas, las notas de cada producto y la dirección IP a los 90 días
+          del último cambio de estado. El plazo aplica tanto si el pedido se entrega o se
           rechaza como si se queda sin respuesta o no avanza. Si nunca cambió
           de estado, cuenta desde que se creó. La limpieza corre una vez al
           día, por lo que puede tardar hasta un día adicional.
@@ -234,7 +241,7 @@ export default function PrivacyPolicyPage() {
           </li>
           <li>
             Detectar y filtrar reportes repetidos o abusivos provenientes de
-            un mismo dispositivo.
+            un mismo dispositivo, y frenar pedidos falsos o en ráfaga.
           </li>
           <li>Mantener y mejorar el funcionamiento de la Aplicación.</li>
         </ul>
@@ -316,8 +323,8 @@ export default function PrivacyPolicyPage() {
           <li>
             <strong>Pedidos y ubicación:</strong> si mandaste un pedido con
             seguimiento, puedes pedirnos por correo que borremos los datos
-            de contacto y entrega, las indicaciones, con cuánto pagas y las
-            notas que guardamos. Indica el negocio, la fecha del pedido y el
+            de contacto y entrega, las indicaciones, con cuánto pagas, las
+            notas y la dirección IP que guardamos. Indica el negocio, la fecha del pedido y el
             teléfono que usaste para ayudarnos a localizarlo. Borrar los
             datos de la Aplicación en tu dispositivo no borra el pedido de
             nuestros servidores. Las copias de seguridad anteriores pueden
