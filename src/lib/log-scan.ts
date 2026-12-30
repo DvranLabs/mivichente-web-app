@@ -7,7 +7,7 @@
 //   sticker-<n>       sticker físico pegado en un negocio
 //   post-ig-<nombre>  publicación de Instagram
 //   post-fb-<nombre>  publicación de Facebook
-//   share             link compartido desde la ficha de un negocio en la app
+//   share             link compartido desde la ficha o el menú para pedir de un negocio
 //   share-busqueda    link compartido desde una búsqueda en la app
 //   menu-qr           QR del menú pegado en la mesa de un restaurante
 //   landing-banner    banner de la propia landing que manda a /app
