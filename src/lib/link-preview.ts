@@ -34,13 +34,19 @@ export interface OrderPreview {
   slug: string;
   photo_url: string | null;
   is_demo: boolean;
+  accepts_orders: boolean;
+  business_services: unknown[];
 }
 
 /** The page the preview bots read. The link is for a person who lands on it by mistake. */
 export function orderPreviewHtml(business: OrderPreview, orderUrl: string): string {
   const name = escapeHtml(business.name);
-  const title = `Pide en ${name}`;
-  const description = `Ve los precios y arma tu pedido en ${name}, sin instalar nada.`;
+  // Same rule as the app: without orders or items, this link opens the profile.
+  const canOrder = business.accepts_orders && business.business_services.length > 0;
+  const title = canOrder ? `Pide en ${name}` : name;
+  const description = canOrder
+    ? `Ve los precios y arma tu pedido en ${name}, sin instalar nada.`
+    : `Teléfono, horario y ubicación de ${name} en Vichente.`;
   const image = escapeHtml(business.photo_url ?? GENERIC_IMAGE);
   const url = escapeHtml(`https://vichente.com/${encodeURIComponent(business.slug)}/ordenar`);
   return `<!doctype html>
