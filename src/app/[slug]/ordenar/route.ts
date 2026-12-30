@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { isLinkPreviewBot, orderPreviewHtml } from "../../../lib/link-preview";
 import { logScan } from "../../../lib/log-scan";
 import { getMenuBySlug, resolveSlugFromHistory } from "../../../lib/menu-de-mesa";
 
@@ -24,22 +25,33 @@ export async function GET(request: Request, { params }: Context) {
     });
   }
 
-  // Igual que el menú de mesa: solo cuenta si trae `?src=`. El link a secas se
-  // comparte suelto, y contarlo mezclaría cualquier visita con los clics que se
-  // quieren medir (hasta el 2026-10-12, «Pide en …» del cierre de la página de
-  // opinión; hoy ningún link propio lo usa con `src`).
+  // The order menu, not the business profile: whoever opens this link already
+  // chose the business and comes to order.
+  const orderUrl = `https://app.vichente.com/#/${encodeURIComponent(business.slug)}/ordenar`;
+  const userAgent = request.headers.get("user-agent") ?? "";
+
+  // Before the scan is logged: building a card is not a visit.
+  if (isLinkPreviewBot(userAgent)) {
+    return new Response(orderPreviewHtml(business, orderUrl), {
+      headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" },
+    });
+  }
+
+  // Like the table menu, a visit only counts when it carries `?src=`. The bare
+  // link is handed out on its own, and counting it would mix every visit with
+  // the clicks being measured. The app's share button sends `src=share`.
   const src = new URL(request.url).searchParams.get("src");
   if (src) {
-    await logScan(src, request.headers.get("user-agent") ?? "", {
+    await logScan(src, userAgent, {
       business_id: business.id,
       slug_at_scan: slug,
     });
   }
 
-  // Este enlace sale impreso: el destino debe poder cambiar sin que un 308
-  // quede guardado para siempre en el navegador del cliente.
-  return NextResponse.redirect(
-    `https://app.vichente.com/#/business/${encodeURIComponent(business.slug)}`,
-    { status: 307, headers: { "Cache-Control": "no-store" } },
-  );
+  // This link is printed: the destination has to be able to change without a
+  // 308 staying in the customer's browser forever.
+  return NextResponse.redirect(orderUrl, {
+    status: 307,
+    headers: { "Cache-Control": "no-store" },
+  });
 }
